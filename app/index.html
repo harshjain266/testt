@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+    <script src="https://live.zwidgets.com/js-sdk/1.2/ZohoEmbededAppSDK.min.js"></script>
+    <script type="module" crossorigin src="./assets/index-DWTk3Ubb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-hEu9Zxox.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      /*
+       * Subscribe to the EmbeddedApp onPageLoad event before initializing
+       */
+
+      ZOHO.embeddedApp.on("PageLoad", function (data) {
+        console.log("=== PageLoad Data ===", data);
+        // Robust ID resolution
+        const id = data?.EntityId || 
+                   data?.recordId || 
+                   data?.Entity?.id || 
+                   (Array.isArray(data?.EntityId) ? data.EntityId[0] : null);
+
+        if (id) {
+          window.BOMID = Array.isArray(id) ? id[0] : id;
+          console.log("Resolved BOMID:", window.BOMID);
+        }
+      });
+
+      /*
+       * initializing the widget.
+       */
+      ZOHO.embeddedApp.init();
+    </script>
+  </body>
+</html>
